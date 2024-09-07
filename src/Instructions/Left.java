@@ -1,0 +1,32 @@
+package Instructions;
+
+import IO.Color;
+import Processor.Location;
+import Processor.VirtualMachine;
+
+public class Left extends UnaryInstruction{
+
+    @Override
+    public int operate(int index) {
+        Location newLocation = new Location(VirtualMachine.pen());
+
+        if (newLocation.x() >= VirtualMachine.BOARD_SIZE) {
+            newLocation.setX(VirtualMachine.BOARD_SIZE - 1);
+        }
+
+        String[][] board = VirtualMachine.board();
+
+        for (int row = 0; row < operand().num(); row++) {
+            newLocation.sub(new Location(0, 1));
+
+            if (!VirtualMachine.isUp() && Location.isInBoard(newLocation,VirtualMachine.BOARD_SIZE)) {
+        board[newLocation.x()][newLocation.y()] = Color.valueOf(VirtualMachine.color()).toString() + VirtualMachine.PAINT;
+            }
+        }
+
+        VirtualMachine.setPen(newLocation);
+        VirtualMachine.setBoard(board);
+
+        return index + 1;
+    }
+}
