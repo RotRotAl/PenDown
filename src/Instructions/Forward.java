@@ -13,10 +13,6 @@ public class Forward extends UnaryInstruction {
   public int operate(int index) {
     Location newLocation = new Location(VirtualMachine.pen());
 
-    if (newLocation.x() < VirtualMachine.BOARD_SIZE) {
-      newLocation.setX(VirtualMachine.BOARD_SIZE - 1);
-    }
-
     String[][] board = VirtualMachine.board();
 
     for (int row = 0; row < operand().num(); row++) {

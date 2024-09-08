@@ -9,6 +9,7 @@ public class Loop extends UnaryInstruction{
         if(operand().num()<=0){
             return index+1;
         }
+
         if(VirtualMachine.instructionIndexed(index) instanceof Break){
             setOperand(operand().setNum(operand().num()-1));
 
