@@ -1,5 +1,5 @@
 ### Pendown the next drawing language:
-#_ Some Pendown commands are:
+_ Some Pendown commands are:
 ```
 forward
 backward
@@ -10,13 +10,13 @@ jump
 pendown
 penup
 ```
-#_ and ofc!
+_ and ofc!
 ```
 loop
 break
 ```
 
-#_ how to use?
+_ how to use?
 simply type 
 operator opernd opernd for binary opertaion like:
 jump 10 10
