@@ -49,10 +49,11 @@ public class IoOperations {
 
   public static ArrayList<String> readFile(String path) throws IOException {
     ArrayList<String> fileLines = new ArrayList<>();
-    BufferedReader reader = new BufferedReader(new FileReader(path));
-
-    while (reader.ready()) {
-      fileLines.add(reader.readLine());
+    try (BufferedReader reader = new BufferedReader(new FileReader(path))) {
+      String line;
+      while ((line = reader.readLine()) != null) {
+        fileLines.add(line);
+      }
     }
 
     return fileLines;
