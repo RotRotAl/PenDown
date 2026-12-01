@@ -52,6 +52,9 @@ public class VirtualMachine {
       IoOperations.matrixPrint(board());
       Thread.sleep(500);
     }
+
+    IoOperations.matrixPrint(board());
+    System.out.print("\033[0m");
   }
 
   public static String[][] board() {
