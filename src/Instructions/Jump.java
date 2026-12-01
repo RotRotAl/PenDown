@@ -5,6 +5,10 @@ import Processor.Location;
 import Processor.VirtualMachine;
 
 public class Jump extends BinaryInstruction {
+  public Jump() throws ParsserException {
+    super();
+  }
+
   public Jump(Operand operand, Operand seconedOperand) throws ParsserException {
     super();
 

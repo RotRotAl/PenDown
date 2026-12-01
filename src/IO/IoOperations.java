@@ -28,10 +28,15 @@ public class IoOperations {
     for (int row = 0; row < matrix.length; row++) {
       System.out.print("    ");
       for (int col = 0; col < matrix[row].length; col++) {
-        System.out.print(matrix[row][col]);
+        String cell = matrix[row][col];
+        System.out.print(cell);
+        if (cell != null && !cell.trim().isEmpty()) {
+          System.out.print("\033[0m");
+        }
       }
       System.out.println();
-      }
+    }
+    System.out.flush();
   }
 
   public static String getInput(String prompt) {
@@ -43,16 +48,17 @@ public class IoOperations {
   }
 
   private static void clearConsole() {
-
-    for (int i = 0; i < VirtualMachine.BOARD_SIZE*5; ++i) System.out.println();
+    System.out.print("\033[2J\033[H");
+    System.out.flush();
   }
 
   public static ArrayList<String> readFile(String path) throws IOException {
     ArrayList<String> fileLines = new ArrayList<>();
-    BufferedReader reader = new BufferedReader(new FileReader(path));
-
-    while (reader.ready()) {
-      fileLines.add(reader.readLine());
+    try (BufferedReader reader = new BufferedReader(new FileReader(path))) {
+      String line;
+      while ((line = reader.readLine()) != null) {
+        fileLines.add(line);
+      }
     }
 
     return fileLines;

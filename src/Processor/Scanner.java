@@ -16,7 +16,7 @@ public class Scanner {
     int line=0;
 
     for (String currentLine : file){
-      String[] toknes= currentLine.split(" ");
+      String[] toknes= currentLine == null ? new String[0] : currentLine.trim().split("\\s+");
       ArrayList<String> lineValidToknes = new ArrayList<>();
 
       for(String token : toknes){

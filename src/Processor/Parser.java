@@ -29,7 +29,7 @@ public class Parser {
         }
 
         ((BinaryInstruction) instruction).setOperand(new Operand(toknes[1]));
-        ((BinaryInstruction) instruction).setOperand(new Operand(toknes[2]));
+        ((BinaryInstruction) instruction).setSeconedOperand(new Operand(toknes[2]));
 
       } else if (instruction instanceof UnaryInstruction) {
         if (toknes.length != 2) {
@@ -37,8 +37,12 @@ public class Parser {
         }
 
         if (instruction instanceof Setcolor){
-          Color color= Color.valueOf(toknes[1].toUpperCase());
-          ((UnaryInstruction) instruction).setOperand(new Operand(Integer.toString(color.getIndex())));
+          try {
+            Color color= Color.valueOf(toknes[1].toUpperCase());
+            ((UnaryInstruction) instruction).setOperand(new Operand(Integer.toString(color.getIndex())));
+          } catch (IllegalArgumentException exception) {
+            throw new ParsserException("Instruction", toknes[1]);
+          }
         } else {
           ((UnaryInstruction) instruction).setOperand(new Operand(toknes[1]));
         }

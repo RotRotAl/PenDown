@@ -37,14 +37,24 @@ public class VirtualMachine {
     setColor(Color.BLACK.name());
     setUp(false);
     setPen(new Location(0,0));
+    setInstructionIndex(0);
 
-    while (!(instructions().get(VirtualMachine.instructionIndex()) instanceof Eof)) {
+    if (instructions.isEmpty()
+        || !(instructions.get(instructions.size() - 1) instanceof Eof)) {
+      throw new ParsserException("Instruction", "EOF");
+    }
+
+    while (VirtualMachine.instructionIndex() < instructions().size()
+        && !(instructions().get(VirtualMachine.instructionIndex()) instanceof Eof)) {
       Instruction instruction = instructions().get(VirtualMachine.instructionIndex());
       setInstructionIndex(instruction.operate(instructionIndex()));
 
       IoOperations.matrixPrint(board());
       Thread.sleep(500);
     }
+
+    IoOperations.matrixPrint(board());
+    System.out.print("\033[0m");
   }
 
   public static String[][] board() {
