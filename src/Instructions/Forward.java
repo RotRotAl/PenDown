@@ -16,9 +16,13 @@ public class Forward extends UnaryInstruction {
     String[][] board = VirtualMachine.board();
 
     for (int row = 0; row < operand().num(); row++) {
-      newLocation=  newLocation.add(new Location(1, 0));
+      Location nextLocation = newLocation.add(new Location(1, 0));
+      if (!Location.isInBoard(nextLocation, VirtualMachine.BOARD_SIZE)) {
+        break;
+      }
 
-      if (!VirtualMachine.isUp() && Location.isInBoard(newLocation,VirtualMachine.BOARD_SIZE)) {
+      newLocation = nextLocation;
+      if (!VirtualMachine.isUp()) {
         board[newLocation.x()][newLocation.y()] = Color.valueOf(VirtualMachine.color()).toString() + VirtualMachine.PAINT;
       }
     }

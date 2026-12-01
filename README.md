@@ -26,6 +26,9 @@ EOF
 PenDown commands are case-insensitive, so `EOF`, `eof`, and even `EoF` are
 equally welcome. The code is not.
 
+Movement stops at the edge of the board; the pen stays on the last in-bounds
+position.
+
 ## Command reference
 
 | Command | Syntax | Description |

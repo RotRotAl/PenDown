@@ -16,12 +16,16 @@ public class Backward extends  UnaryInstruction {
         String[][] board = VirtualMachine.board();
 
         for (int row = 0; row < operand().num(); row++) {
-            newLocation=newLocation.sub(new Location(1, 0));
-
-                if (!VirtualMachine.isUp() && Location.isInBoard(newLocation,VirtualMachine.BOARD_SIZE)) {
-                    board[newLocation.x()][newLocation.y()] = Color.valueOf(VirtualMachine.color()).toString() + VirtualMachine.PAINT;
-                }
+            Location nextLocation = newLocation.sub(new Location(1, 0));
+            if (!Location.isInBoard(nextLocation, VirtualMachine.BOARD_SIZE)) {
+                break;
             }
+
+            newLocation = nextLocation;
+            if (!VirtualMachine.isUp()) {
+                board[newLocation.x()][newLocation.y()] = Color.valueOf(VirtualMachine.color()).toString() + VirtualMachine.PAINT;
+            }
+        }
 
         VirtualMachine.setPen(newLocation);
         VirtualMachine.setBoard(board);
