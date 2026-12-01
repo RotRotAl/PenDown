@@ -3,28 +3,49 @@ package Instructions;
 import Processor.VirtualMachine;
 
 public class Loop extends UnaryInstruction{
+    private int remaining = -1;
+
     @Override
     public int operate(int index) {
-
-        if(operand().num()<=0){
-            return index+1;
+        if (remaining < 0) {
+            remaining = operand().num();
         }
 
-        if(VirtualMachine.instructionIndexed(index) instanceof Break){
-            setOperand(operand().setNum(operand().num()-1));
-
-            return findStart(index)+1;
+        if (remaining <= 0) {
+            remaining = -1;
+            return findBreak(index) + 1;
         }
-        else {
-            return index++;
+
+        remaining--;
+        return index + 1;
+    }
+
+    public int remaining() {
+        return remaining;
+    }
+
+    public void reset() {
+        remaining = -1;
+    }
+
+    public void decrement() {
+        if (remaining > 0) {
+            remaining--;
         }
     }
 
-    private int findStart(int index){
-        while (!(VirtualMachine.instructionIndexed(index) instanceof Loop)){
-            index--;
+    private int findBreak(int index) {
+        int depth = 0;
+        for (int i = index + 1; i < VirtualMachine.codeSegment().length; i++) {
+            if (VirtualMachine.instructionIndexed(i) instanceof Loop) {
+                depth++;
+            } else if (VirtualMachine.instructionIndexed(i) instanceof Break) {
+                if (depth == 0) {
+                    return i;
+                }
+                depth--;
+            }
         }
-
         return index;
     }
 }
