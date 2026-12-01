@@ -17,7 +17,7 @@ public class Left extends UnaryInstruction{
         String[][] board = VirtualMachine.board();
 
         for (int row = 0; row < operand().num(); row++) {
-            newLocation.sub(new Location(0, 1));
+            newLocation = newLocation.sub(new Location(0, 1));
 
             if (!VirtualMachine.isUp() && Location.isInBoard(newLocation,VirtualMachine.BOARD_SIZE)) {
         board[newLocation.x()][newLocation.y()] = Color.valueOf(VirtualMachine.color()).toString() + VirtualMachine.PAINT;
