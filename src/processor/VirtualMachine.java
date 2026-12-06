@@ -1,11 +1,11 @@
-package Processor;
+package processor;
 
-import Exceptions.ParsserException;
-import Exceptions.ScannerException;
-import IO.Color;
-import IO.IoOperations;
-import Instructions.Eof;
-import Instructions.Instruction;
+import exceptions.ParserException;
+import exceptions.ScannerException;
+import io.Color;
+import io.IoOperations;
+import instructions.Eof;
+import instructions.Instruction;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -23,9 +23,15 @@ public class VirtualMachine {
   private static int instructionIndex;
 
   public static void run(String path)
-      throws IOException, ParsserException, ScannerException, InterruptedException {
+      throws IOException, ParserException, ScannerException, InterruptedException {
     final char EMPTY = ' ';
 
+    pen = new Location(0, 0);
+    isUp = false;
+    color = Color.BLACK.name();
+    codeSegment = new String[0][];
+    instructions = new ArrayList<>();
+    instructionIndex = 0;
     board = new String[BOARD_SIZE][BOARD_SIZE];
 
     for (String[] row : board) {
@@ -34,14 +40,10 @@ public class VirtualMachine {
 
     setCodeSegment(Scanner.tokenize(IoOperations.readFile(path)));
     setInstructions(Parser.parseTokens(codeSegment()));
-    setColor(Color.BLACK.name());
-    setUp(false);
-    setPen(new Location(0,0));
-    setInstructionIndex(0);
 
     if (instructions.isEmpty()
         || !(instructions.get(instructions.size() - 1) instanceof Eof)) {
-      throw new ParsserException("Instruction", "EOF");
+      throw new ParserException("Instruction", "EOF");
     }
 
     while (VirtualMachine.instructionIndex() < instructions().size()

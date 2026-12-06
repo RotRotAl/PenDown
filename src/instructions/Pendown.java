@@ -1,11 +1,11 @@
-package Instructions;
+package instructions;
 
-import Exceptions.ParsserException;
-import Processor.VirtualMachine;
+import exceptions.ParserException;
+import processor.VirtualMachine;
 
 public class Pendown extends Instruction{
 
-    public Pendown() throws ParsserException {
+    public Pendown() throws ParserException {
         super();
     }
 

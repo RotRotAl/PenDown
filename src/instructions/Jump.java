@@ -1,24 +1,24 @@
-package Instructions;
+package instructions;
 
-import Exceptions.ParsserException;
-import Processor.Location;
-import Processor.VirtualMachine;
+import exceptions.ParserException;
+import processor.Location;
+import processor.VirtualMachine;
 
 public class Jump extends BinaryInstruction {
-  public Jump() throws ParsserException {
+  public Jump() throws ParserException {
     super();
   }
 
-  public Jump(Operand operand, Operand seconedOperand) throws ParsserException {
+  public Jump(Operand operand, Operand secondOperand) throws ParserException {
     super();
 
     setOperand(operand);
-    setSeconedOperand(seconedOperand);
+    setSecondOperand(secondOperand);
   }
 
   @Override
   public int operate(int index) {
-    VirtualMachine.setPen(new Location(operand().num(), seconedOperand().num()));
+    VirtualMachine.setPen(new Location(operand().num(), secondOperand().num()));
 
     return index+1;
   }

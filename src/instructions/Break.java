@@ -1,10 +1,10 @@
-package Instructions;
+package instructions;
 
-import Exceptions.ParsserException;
-import Processor.VirtualMachine;
+import exceptions.ParserException;
+import processor.VirtualMachine;
 
 public class Break extends Instruction {
-    public Break() throws ParsserException {
+    public Break() throws ParserException {
     }
 
     @Override

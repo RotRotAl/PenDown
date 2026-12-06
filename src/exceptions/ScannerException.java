@@ -1,4 +1,4 @@
-package Exceptions;
+package exceptions;
 
 public class ScannerException extends Exception{
     public ScannerException(int line, char at) {

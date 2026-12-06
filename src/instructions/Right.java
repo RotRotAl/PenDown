@@ -1,8 +1,8 @@
-package Instructions;
+package instructions;
 
-import IO.Color;
-import Processor.Location;
-import Processor.VirtualMachine;
+import io.Color;
+import processor.Location;
+import processor.VirtualMachine;
 
 public class Right extends UnaryInstruction {
   @Override

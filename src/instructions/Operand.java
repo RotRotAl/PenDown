@@ -1,16 +1,15 @@
-package Instructions;
+package instructions;
 
-import Exceptions.ParsserException;
-import Exceptions.ScannerException;
+import exceptions.ParserException;
 
 public class Operand {
   private int num;
 
-  public Operand(String num) throws ParsserException {
+  public Operand(String num) throws ParserException {
     try {
       setNum(Integer.parseInt(num));
     } catch (Exception exception) {
-      throw new ParsserException("Opernds", num);
+      throw new ParserException("Operands", num);
     }
   }
 

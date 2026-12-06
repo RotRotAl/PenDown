@@ -1,17 +1,15 @@
-package Instructions;
-
-import Exceptions.ParsserException;
+package instructions;
 
 public abstract class BinaryInstruction extends UnaryInstruction {
-    private Operand seconedOperand;
+    private Operand secondOperand;
     public BinaryInstruction()  {
     }
 
-    public Operand seconedOperand() {
-        return seconedOperand.clone();
+    public Operand secondOperand() {
+        return secondOperand.clone();
     }
 
-    public void setSeconedOperand(Operand operand) {
-        this.seconedOperand = operand.clone();
+    public void setSecondOperand(Operand operand) {
+        this.secondOperand = operand.clone();
     }
 }

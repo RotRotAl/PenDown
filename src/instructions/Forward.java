@@ -1,12 +1,12 @@
-package Instructions;
+package instructions;
 
-import Exceptions.ParsserException;
-import IO.Color;
-import Processor.Location;
-import Processor.VirtualMachine;
+import exceptions.ParserException;
+import io.Color;
+import processor.Location;
+import processor.VirtualMachine;
 
 public class Forward extends UnaryInstruction {
-  public Forward() throws ParsserException {
+  public Forward() throws ParserException {
   }
 
   @Override

@@ -29,6 +29,30 @@ equally welcome. The code is not.
 Movement stops at the edge of the board; the pen stays on the last in-bounds
 position.
 
+## Architecture
+
+PenDown separates source processing from execution in a small compiler-style
+pipeline:
+
+```text
+Source (.txt) -> Scanner (Tokenizer) -> Parser (Reflection Factory) -> VirtualMachine (Execution Engine)
+```
+
+The `Scanner` validates characters and converts nonblank source lines into
+tokens. The `Parser` validates command operands and syntax, then creates
+instruction objects dynamically with Java Reflection (`Class.forName`). Each
+command follows the `Instruction` hierarchy: `Instruction` defines execution,
+`UnaryInstruction` holds one operand, and `BinaryInstruction` holds two. This
+avoids a monolithic command `switch-case`: adding an instruction class that
+follows the hierarchy makes it available to the parser without modifying the
+parser itself (the Open/Closed Principle).
+
+The `VirtualMachine` executes the parsed instructions using an
+`instructionIndex` instruction pointer. A `loop` instruction and its matching
+`break` track remaining iterations, while nesting-depth tracking associates
+each `break` with the correct loop scope. The parser rejects unmatched and
+orphaned loop markers before execution.
+
 ## Command reference
 
 | Command | Syntax | Description |
@@ -73,11 +97,20 @@ EOF
 
 ## Running the project
 
-PenDown is a Java application that can be opened and run from IntelliJ IDEA:
+PenDown uses a plain `src/` layout and requires only a JDK. From the repository
+root, compile and run it with:
+
+```sh
+mkdir -p out
+javac -d out $(find src -name "*.java")
+java -cp out Main
+```
+
+When prompted, enter the full path to your PenDown program. In IntelliJ IDEA:
 
 1. Open the repository as a project.
 2. Make sure the project SDK is Java.
-3. Run `src/main.java`.
+3. Run `src/Main.java`.
 4. When prompted, enter the full path to your PenDown program.
 
 Example prompt:
@@ -87,10 +120,18 @@ Enter the path
 /home/user/drawings/square.txt
 ```
 
+The dependency-free test suite can also be compiled and run from the repository
+root:
+
+```sh
+javac -d out $(find src test -name "*.java")
+java -ea -cp out PenDownTest
+```
+
 ## Writing a program
 
-Every line contains exactly one instruction. Use a single space between the
-instruction and its operands.
+Every line contains exactly one instruction. Separate the instruction and its
+operands with whitespace; extra surrounding or separating whitespace is ignored.
 
 ```text
 operator                # operand-less instruction
