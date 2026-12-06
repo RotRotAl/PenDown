@@ -1,14 +1,10 @@
-package Instructions;
+package instructions;
 
-import Exceptions.ParsserException;
-import IO.Color;
-import Processor.Location;
-import Processor.VirtualMachine;
+import io.Color;
+import processor.Location;
+import processor.VirtualMachine;
 
-public class Forward extends UnaryInstruction {
-  public Forward() throws ParsserException {
-  }
-
+public class Right extends UnaryInstruction {
   @Override
   public int operate(int index) {
     Location newLocation = new Location(VirtualMachine.pen());
@@ -16,14 +12,15 @@ public class Forward extends UnaryInstruction {
     String[][] board = VirtualMachine.board();
 
     for (int row = 0; row < operand().num(); row++) {
-      Location nextLocation = newLocation.add(new Location(1, 0));
+      Location nextLocation = newLocation.add(new Location(0, 1));
       if (!Location.isInBoard(nextLocation, VirtualMachine.BOARD_SIZE)) {
         break;
       }
 
       newLocation = nextLocation;
       if (!VirtualMachine.isUp()) {
-        board[newLocation.x()][newLocation.y()] = Color.valueOf(VirtualMachine.color()).toString() + VirtualMachine.PAINT;
+        board[newLocation.x()][newLocation.y()] =
+            Color.valueOf(VirtualMachine.color()).toString() + VirtualMachine.PAINT;
       }
     }
 

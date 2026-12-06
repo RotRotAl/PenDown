@@ -1,6 +1,6 @@
-package Instructions;
+package instructions;
 
-import Processor.VirtualMachine;
+import processor.VirtualMachine;
 
 public class Loop extends UnaryInstruction{
     private int remaining = -1;
@@ -46,6 +46,6 @@ public class Loop extends UnaryInstruction{
                 depth--;
             }
         }
-        return index;
+        throw new IllegalStateException("loop instruction has no matching break");
     }
 }

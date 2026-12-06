@@ -1,12 +1,12 @@
-package Instructions;
+package instructions;
 
-import Exceptions.ParsserException;
-import IO.Color;
-import Processor.Location;
-import Processor.VirtualMachine;
+import exceptions.ParserException;
+import io.Color;
+import processor.Location;
+import processor.VirtualMachine;
 
 public class Backward extends  UnaryInstruction {
-    public Backward() throws ParsserException {
+    public Backward() throws ParserException {
     }
 
     @Override

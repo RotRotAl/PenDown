@@ -1,9 +1,9 @@
-package Instructions;
+package instructions;
 
-import Exceptions.ParsserException;
+import exceptions.ParserException;
 
 public class Eof extends Instruction{
-    public Eof() throws ParsserException {
+    public Eof() throws ParserException {
     }
 
     @Override

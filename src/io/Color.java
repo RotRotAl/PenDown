@@ -1,4 +1,4 @@
-package IO;
+package io;
 public enum Color {
     //Color end string, color reset
     WHITE("\033[0m",0),

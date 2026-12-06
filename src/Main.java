@@ -1,11 +1,7 @@
-import Exceptions.ParsserException;
-import Exceptions.ScannerException;
-import IO.IoOperations;
-import Processor.VirtualMachine;
+import io.IoOperations;
+import processor.VirtualMachine;
 
-import java.io.IOException;
-
-public class main {
+public class Main {
   public static void main(String[] args) {
     while (true) {
       try {

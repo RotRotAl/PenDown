@@ -1,6 +1,4 @@
-package Instructions;
-
-import Exceptions.ParsserException;
+package instructions;
 
 public abstract class Instruction {
 

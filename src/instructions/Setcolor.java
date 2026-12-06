@@ -1,10 +1,7 @@
-package Instructions;
+package instructions;
 
-import IO.Color;
-import Processor.VirtualMachine;
-
-import java.util.Arrays;
-import java.util.stream.Stream;
+import io.Color;
+import processor.VirtualMachine;
 
 public class Setcolor extends UnaryInstruction {
   @Override

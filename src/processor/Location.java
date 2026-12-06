@@ -1,4 +1,4 @@
-package Processor;
+package processor;
 
 public class Location {
   private int x;

@@ -1,10 +1,8 @@
-package Processor;
+package processor;
 
-import Exceptions.ParsserException;
-import Exceptions.ScannerException;
+import exceptions.ScannerException;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 
 public class Scanner {
   private static boolean isValid(char current) {
@@ -13,24 +11,28 @@ public class Scanner {
 
   public static String[][] tokenize(ArrayList<String> file) throws ScannerException {
     ArrayList<ArrayList<String>> lines = new ArrayList<>();
-    int line=0;
+    int line = 0;
 
-    for (String currentLine : file){
-      String[] toknes= currentLine == null ? new String[0] : currentLine.trim().split("\\s+");
-      ArrayList<String> lineValidToknes = new ArrayList<>();
+    for (String currentLine : file) {
+      if (currentLine == null || currentLine.isBlank()) {
+        line++;
+        continue;
+      }
 
-      for(String token : toknes){
-        for (char current :token.toCharArray()){
-          if(!isValid(current)){
-            throw new ScannerException(line,current);
+      String[] tokens = currentLine.trim().split("\\s+");
+      ArrayList<String> lineValidTokens = new ArrayList<>();
+
+      for (String token : tokens) {
+        for (char current : token.toCharArray()) {
+          if (!isValid(current)) {
+            throw new ScannerException(line, current);
           }
         }
 
-        lineValidToknes.add(token);
+        lineValidTokens.add(token);
       }
 
-      lines.add(lineValidToknes);
-
+      lines.add(lineValidTokens);
       line++;
     }
 

@@ -1,12 +1,10 @@
-package IO;
-
-import Processor.VirtualMachine;
+package io;
 
 import java.io.BufferedReader;
-import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Locale;
 import java.util.Scanner;
 
 public class IoOperations {
@@ -64,7 +62,8 @@ public class IoOperations {
     return fileLines;
   }
 
-  public static String normliseName(String string) {
-    return string.toUpperCase().charAt(0) + string.toLowerCase().substring(1);
+  public static String normalizeName(String string) {
+    return string.toUpperCase(Locale.ROOT).charAt(0)
+        + string.toLowerCase(Locale.ROOT).substring(1);
   }
 }
